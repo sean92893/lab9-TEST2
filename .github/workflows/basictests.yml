@@ -1,0 +1,33 @@
+name: Basic Tests
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  lab9-basic-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run and verify output
+        run: |
+          chmod +x validate-data.sh
+
+          echo "Test 1: Valid name and mobile"
+          result=$(./validate-data.sh "Sean Moran" "0871234567")
+          echo "$result"
+          test "$result" = "PASS"
+
+          echo "Test 2: Invalid name"
+          result=$(./validate-data.sh "ABCDEFGHIJKLMNOPQRSTUVWXYZ" "0871234567")
+          echo "$result"
+          test "$result" = "FAIL"
+
+          echo "Test 3: Invalid mobile"
+          result=$(./validate-data.sh "Sean Moran" "087123456789")
+          echo "$result"
+          test "$result" = "FAIL"
